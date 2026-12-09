@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 import {
     AreaChart,
     Area,
@@ -9,6 +11,18 @@ import {
 } from "recharts";
 
 const ClickChart = ({ data = [] }) => {
+    const gradientId = useId();
+
+    // Format backend data for the chart
+    const chartData = data.map((item) => ({
+        date: new Date(item.click_date).toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "short",
+            timeZone: "Asia/Kolkata",
+        }),
+        clicks: Number(item.total_clicks ?? 0),
+    }));
+
     return (
         <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-5">
 
@@ -32,7 +46,7 @@ const ClickChart = ({ data = [] }) => {
 
             <div className="h-64 w-full min-w-0">
 
-                {data.length === 0 ? (
+                {chartData.length === 0 ? (
                     <div className="flex h-full items-center justify-center text-sm text-slate-400">
                         No click data available
                     </div>
@@ -40,17 +54,17 @@ const ClickChart = ({ data = [] }) => {
                     <ResponsiveContainer width="100%" height="100%">
 
                         <AreaChart
-                            data={data}
+                            data={chartData}
                             margin={{
-                                top: 10,
-                                right: 10,
+                                top: 15,
+                                right: 15,
                                 left: -15,
                                 bottom: 0,
                             }}
                         >
                             <defs>
                                 <linearGradient
-                                    id="clickGradient"
+                                    id={gradientId}
                                     x1="0"
                                     y1="0"
                                     x2="0"
@@ -85,12 +99,17 @@ const ClickChart = ({ data = [] }) => {
                                     fill: "#64748b",
                                 }}
                                 tickMargin={10}
+                                padding={{
+                                    left: 10,
+                                    right: 10,
+                                }}
                             />
 
                             <YAxis
                                 axisLine={false}
                                 tickLine={false}
                                 allowDecimals={false}
+                                domain={[0, "auto"]}
                                 tick={{
                                     fontSize: 12,
                                     fill: "#64748b",
@@ -111,7 +130,19 @@ const ClickChart = ({ data = [] }) => {
                                 name="Clicks"
                                 stroke="#6366f1"
                                 strokeWidth={2.5}
-                                fill="url(#clickGradient)"
+                                fill={`url(#${gradientId})`}
+                                dot={{
+                                    r: 4,
+                                    fill: "#6366f1",
+                                    stroke: "#ffffff",
+                                    strokeWidth: 2,
+                                }}
+                                activeDot={{
+                                    r: 6,
+                                    fill: "#4f46e5",
+                                    stroke: "#ffffff",
+                                    strokeWidth: 2,
+                                }}
                             />
 
                         </AreaChart>
