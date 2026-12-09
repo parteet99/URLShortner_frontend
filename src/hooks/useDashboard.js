@@ -34,8 +34,7 @@ const useDashboard = () => {
         const currentRequest = ++requestId.current;
 
         try {
-            setRefreshing(true);
-            setError(null);
+
 
             const [
                 overallData,
@@ -53,6 +52,7 @@ const useDashboard = () => {
                 return;
             }
 
+            setError(null);
             setOverview(overallData);
             setDailyClicks(dailyData ?? []);
             setRecentUrls(recentData ?? []);
@@ -83,11 +83,9 @@ const useDashboard = () => {
 
     // Fetch data when dashboard mounts
     useEffect(() => {
-        fetchDashboard();
-
-        return () => {
-            requestId.current++;
-        };
+        let active = true;
+        queueMicrotask(() => { if (active) fetchDashboard(); });
+        return () => { active = false; };
     }, [fetchDashboard]);
 
     // Create shortened URL
@@ -129,7 +127,7 @@ const useDashboard = () => {
         shortening,
         error,
         handleShorten,
-        refreshDashboard: fetchDashboard,
+        refreshDashboard: () => {setRefreshing(true); return fetchDashboard();},
     };
 };
 

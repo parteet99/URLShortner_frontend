@@ -21,7 +21,7 @@ const UrlForm = ({ onShorten, loading = false }) => {
                 toast.error("Only HTTP and HTTPS URLs are allowed");
                 return;
             }
-        } catch (error) {
+        } catch {
             toast.error("Please enter a valid url");
             return;
         }

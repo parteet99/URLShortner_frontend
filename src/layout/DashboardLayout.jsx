@@ -3,7 +3,7 @@ import { Outlet } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 
-const DashboardLayout = () => {
+const DashboardLayout = ({ user }) => {
     const [isCollapsed, setIsCollapsed] = useState(false);
     const [isMobileOpen, setIsMobileOpen] = useState(false);
 
@@ -25,7 +25,7 @@ const DashboardLayout = () => {
                 transition-[margin] duration-300 ease-in-out
                 ${isCollapsed ? "lg:ml-20" : "lg:ml-64"}`}
             >
-                <Navbar
+                <Navbar user={user}
                     isCollapsed={isCollapsed}
                     onToggleSidebar={toggleSidebar}
                     onMobileMenuClick={() => setIsMobileOpen(true)}

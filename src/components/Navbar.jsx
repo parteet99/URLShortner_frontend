@@ -1,11 +1,14 @@
 import {
     Menu,
-    UserRound,
+    Sun, Moon,
     PanelLeftClose,
     PanelLeftOpen,
 } from "lucide-react";
 
-import { useLocation } from "react-router-dom";
+import { useState } from "react";
+import toast from "react-hot-toast";
+import api from "../api/axios";
+import { Link, useLocation } from "react-router-dom";
 
 const pageTitles = {
     "/": "Dashboard",
@@ -15,11 +18,25 @@ const pageTitles = {
 };
 
 const Navbar = ({
-    isCollapsed,
+    user, isCollapsed,
     onToggleSidebar,
     onMobileMenuClick,
 }) => {
     const { pathname } = useLocation();
+
+    const [dark,setDark] = useState(document.documentElement.dataset.theme === "dark");
+    function toggleTheme() {
+        const theme = dark ? "light" : "dark";
+        document.documentElement.dataset.theme = theme;
+        localStorage.setItem("theme",theme);
+        setDark(!dark);
+    }
+    async function logout() {
+        try {
+            await api.post("/api/auth/logout");
+            window.location.assign("/");
+        } catch { toast.error("Could not log out. Try again."); }
+    }
 
     const title =
         pageTitles[pathname] ||
@@ -68,19 +85,14 @@ const Navbar = ({
             {/* User profile */}
             <div className="flex items-center gap-3">
 
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
-                    <UserRound size={18} />
-                </div>
-
-                <div className="hidden sm:block">
-                    <p className="text-sm font-semibold text-slate-700">
-                        Guest User
-                    </p>
-
-                    <p className="text-xs text-slate-400">
-                        Workspace
-                    </p>
-                </div>
+                <button onClick={toggleTheme} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className="rounded-lg p-2 hover:bg-slate-100">{dark ? <Sun size={18}/> : <Moon size={18}/>}</button>
+                {user ? <>
+                    <span className="hidden max-w-48 truncate text-sm sm:block">{user}</span>
+                    <button onClick={logout}>Log out</button>
+                </> : <>
+                    <Link to="/login">Log in</Link>
+                    <Link to="/signup" className="rounded-lg bg-indigo-600 px-3 py-2 text-sm text-white">Sign up</Link>
+                </>}
 
             </div>
 

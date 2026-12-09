@@ -9,7 +9,7 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <App />
-      <Toaster position='top-right' />
+      <Toaster toastOptions={{style:{background:'var(--color-white)',color:'var(--color-slate-900)'}}} position='top-right' />
     </BrowserRouter>
   </StrictMode>,
 )

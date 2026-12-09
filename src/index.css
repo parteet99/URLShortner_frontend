@@ -39,3 +39,48 @@ button {
 button:disabled {
     cursor: not-allowed;
 }
+.auth-input {
+    display:block;
+    margin-top:.35rem;
+    width:100%;
+    padding:.65rem .8rem;
+    border:1px solid var(--color-slate-300);
+    border-radius:.5rem;
+    background:var(--color-white);
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    color:#e2e8f0;
+    background:#101725;
+    --color-white:#1c2536;
+    --color-slate-50:#101725;
+    --color-slate-100:#263248;
+    --color-slate-200:#34435a;
+    --color-slate-300:#50617a;
+    --color-slate-400:#9caec7;
+    --color-slate-500:#afbed1;
+    --color-slate-600:#c2cfe0;
+    --color-slate-700:#ccd9e9;
+    --color-slate-800:#e2e8f0;
+    --color-slate-900:#f1f5f9;
+}
+[data-theme="dark"] .text-white {color:white}
+[data-theme="dark"] dialog {color:inherit}
+[data-theme="dark"] dialog::backdrop {background:rgb(0 0 0 / .6)}
+:root[data-theme="dark"] {
+    --color-blue-50: color-mix(in srgb, var(--color-blue-600) 24%, #192235);
+    --color-green-50: color-mix(in srgb, var(--color-green-600) 24%, #192235);
+    --color-indigo-100: color-mix(in srgb, var(--color-indigo-600) 24%, #192235);
+    --color-indigo-50: color-mix(in srgb, var(--color-indigo-600) 24%, #192235);
+    --color-orange-50: color-mix(in srgb, var(--color-orange-600) 24%, #192235);
+    --color-red-200: color-mix(in srgb, var(--color-red-600) 24%, #192235);
+    --color-red-50: color-mix(in srgb, var(--color-red-600) 24%, #192235);
+}
+[data-theme="dark"] .text-indigo-600 {color:var(--color-indigo-300)}
+[data-theme="dark"] .text-indigo-700 {color:var(--color-indigo-300)}
+[data-theme="dark"] .text-blue-600 {color:var(--color-blue-300)}
+[data-theme="dark"] .text-green-600 {color:var(--color-green-300)}
+[data-theme="dark"] .text-green-700 {color:var(--color-green-300)}
+[data-theme="dark"] .text-orange-600 {color:var(--color-orange-300)}
+[data-theme="dark"] .text-red-600 {color:var(--color-red-300)}
+[data-theme="dark"] .text-red-700 {color:var(--color-red-300)}

@@ -10,7 +10,7 @@ import toast from "react-hot-toast";
 
 const RecentUrls = ({ urls = [] }) => {
 
-    const baseUrl = import.meta.env.VITE_API_URL.replace(/\/+$/, "");
+    const baseUrl = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/+$/, "");
 
     const copyUrl = async (shortUrl) => {
         try {

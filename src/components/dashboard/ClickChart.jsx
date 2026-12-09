@@ -87,7 +87,7 @@ const ClickChart = ({ data = [] }) => {
                             <CartesianGrid
                                 strokeDasharray="3 3"
                                 vertical={false}
-                                stroke="#e2e8f0"
+                                stroke="var(--color-slate-200)"
                             />
 
                             <XAxis
@@ -96,7 +96,7 @@ const ClickChart = ({ data = [] }) => {
                                 tickLine={false}
                                 tick={{
                                     fontSize: 12,
-                                    fill: "#64748b",
+                                    fill: "var(--color-slate-500)",
                                 }}
                                 tickMargin={10}
                                 padding={{
@@ -112,12 +112,13 @@ const ClickChart = ({ data = [] }) => {
                                 domain={[0, "auto"]}
                                 tick={{
                                     fontSize: 12,
-                                    fill: "#64748b",
+                                    fill: "var(--color-slate-500)",
                                 }}
                             />
 
                             <Tooltip
                                 contentStyle={{
+                                    backgroundColor: "var(--color-white)",
                                     borderRadius: "10px",
                                     border: "1px solid #e2e8f0",
                                     fontSize: "13px",
