@@ -18,7 +18,7 @@ export const shortenUrl = async (originalUrl) => {
 
 // delete url
 export const deleteUrl = async (id) => {
-    const res = await api.delete(`/api/urls/${id}`)
+    const res = await api.delete(`/api/url/${id}`)
     
     return res.data;
 }

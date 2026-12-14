@@ -74,7 +74,7 @@ const DeleteUrlModal = ({
                 </button>
 
                 <button
-                    onClick={() => onConfirm(url.id)}
+                    onClick={() => onConfirm(url.short_code)}
                     disabled={loading || !url}
                     className="flex items-center gap-2 rounded-lg
                     bg-red-600 px-4 py-2.5 text-sm font-medium

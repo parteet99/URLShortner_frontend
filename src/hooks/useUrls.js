@@ -32,7 +32,7 @@ const useUrls = () => {
             setError(null);
 
             const data = await getAllUrls();
-            if (currentRequest !== requestId.current()) {
+            if (currentRequest !== requestId.current) {
                 return;
             }
 
@@ -107,7 +107,7 @@ const useUrls = () => {
 
             return true;
         } catch (error) {
-            toast.error(error, "Failed to delete URL")
+            toast.error(getErrorMessage(error, "Failed to delete URL"))
             return false;
         } finally {
             setDeleting(false);
