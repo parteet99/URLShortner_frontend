@@ -106,12 +106,15 @@ const UrlTable = ({
                                 {/* Short URL */}
                                 <td className="px-5 py-4">
                                     <a
-                                        href={shortUrl}
+                                        href={url.is_active ? shortUrl : undefined}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="whitespace-nowrap
-                                        font-medium text-indigo-600
-                                        hover:underline"
+                                        aria-disabled={!url.is_active}
+                                        title={url.is_active ? "Open URL" : "URL is inactive"}
+                                        className={`whitespace-nowrap font-medium transition-colors ${url.is_active
+                                                ? "text-indigo-600 hover:underline cursor-pointer"
+                                                : "text-gray-400 cursor-not-allowed"
+                                            }`}
                                     >
                                         /{url.short_code}
                                     </a>
@@ -164,12 +167,16 @@ const UrlTable = ({
                                         </button>
 
                                         <a
-                                            href={shortUrl}
+                                            href={url.is_active ? shortUrl : undefined}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            title="Open URL"
-                                            aria-label="Open URL"
-                                            className={actionClass}
+                                            title={url.is_active ? "Open URL" : "URL is inactive"}
+                                            aria-label={url.is_active ? "Open URL" : "URL is inactive"}
+                                            aria-disabled={!url.is_active}
+                                            className={`${actionClass} ${!url.is_active
+                                                    ? "opacity-40 cursor-not-allowed"
+                                                    : "cursor-pointer"
+                                                }`}
                                         >
                                             <ExternalLink size={16} />
                                         </a>

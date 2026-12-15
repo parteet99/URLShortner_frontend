@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import toast from "react-hot-toast";
-import { deleteUrl, getAllUrls, shortenUrl } from "../api/urlApi";
+import { deleteUrl, getAllUrls, shortenUrl, updateStatus } from "../api/urlApi";
 
 const useUrls = () => {
     const [urls, setUrls] = useState([]);
@@ -9,6 +9,7 @@ const useUrls = () => {
     const [refreshing, setRefreshing] = useState(false);
     const [shortening, setShortening] = useState(false);
     const [deleting, setDeleting] = useState(false);
+    const [updatingId, setUpdatingId] = useState(null);
 
     const [error, setError] = useState(null);
 
@@ -117,14 +118,8 @@ const useUrls = () => {
     // Activate or deactivate URL
     const handleToggleStatus = async (url) => {
         try {
-            setUpdatingId(url.id);
-
-            const newStatus = !url.is_active;
-
-            const response = await updateUrlStatus(
-                url.id,
-                newStatus
-            );
+            // setUpdatingId(url.id);
+            const response = await updateStatus(url.short_code);
 
             if (!response.success) {
                 throw new Error(
@@ -153,8 +148,6 @@ const useUrls = () => {
 
             return false;
 
-        } finally {
-            setUpdatingId(null);
         }
     };
 
@@ -167,6 +160,7 @@ const useUrls = () => {
         error,
         handleShorten,
         handleDelete,
+        handleToggleStatus,
         refreshUrls: fetchUrls
     }
 }

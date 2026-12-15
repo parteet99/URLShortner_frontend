@@ -31,15 +31,13 @@
             error,
             handleShorten,
             handleDelete,
-            // handleToggleStatus,
+            handleToggleStatus,
             refreshUrls,
         } = useUrls();
 
         // Modal states
         const [isCreateOpen, setIsCreateOpen] = useState(false);
         const [selectedUrl, setSelectedUrl] = useState(null);
-
-        console.log({selectedUrl})
 
         const isMutating =
             shortening || deleting || updatingId !== null;
@@ -220,7 +218,7 @@
                         <UrlTable
                             urls={urls}
                             onDelete={setSelectedUrl}
-                            // onToggleStatus={handleToggleStatus}
+                            onToggleStatus={handleToggleStatus}
                             onAnalytics={handleAnalytics}
                             updatingId={updatingId}
                             disabled={isMutating || refreshing}
